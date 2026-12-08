@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Recognize a colleague | Fresenius Medical Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Fresenius Medical Care recognition demo (mobile). Brand: Brand Blue #0033A0, Deep Blue #071B45, Warm Gray #EEEDEB. */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#FFFFFF;color:#071B45;font-family:'Noto Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.fr-top{position:relative;height:96px;overflow:visible}
+.fr-logo{position:absolute;left:20px;top:26px;height:36px}
+.fr-angle{position:absolute;left:198px;top:0;height:96px;width:110px}
+.fr-lang{position:absolute;right:20px;top:104px;display:flex;gap:4px;z-index:2}
+.fr-lang button{border:1.5px solid #DCDAD8;background:#fff;color:#071B45;font:600 13px 'Noto Sans',Arial,sans-serif;padding:6px 9px;border-radius:6px}
+.fr-lang button.on{background:#0033A0;border-color:#0033A0;color:#fff}
+.fr-wrap{padding:52px 20px 40px;max-width:560px;margin:0 auto}
+.fr-eyebrow{font-weight:600;font-size:14px;color:#0033A0;margin:6px 0 4px}
+h1{font-size:30px;line-height:1.12;font-weight:800;margin:0 0 8px}
+.fr-intro{font-size:16px;font-weight:300;line-height:1.45;margin:0 0 22px;color:#071B45}
+.fr-photo{position:relative;border:2px dashed #CBC8C4;background:#EEEDEB;border-radius:6px;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fr-photo input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.fr-photo .fr-ph{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0 24px;pointer-events:none}
+.fr-photo .fr-ph b{font-size:18px}
+.fr-photo .fr-ph span{font-size:14px;color:#4A5578}
+.fr-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;pointer-events:none}
+.fr-photo.has{border-style:solid;border-color:#0033A0}
+.fr-photo.has img{display:block}
+.fr-change{position:absolute;right:10px;bottom:10px;background:rgba(7,27,69,.85);color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:5px;display:none;pointer-events:none}
+.fr-photo.has .fr-change{display:block}
+label.fr-l{display:block;font-weight:700;font-size:15px;margin:20px 0 7px}
+label.fr-l small{font-weight:400;color:#4A5578}
+input.fr-i,select.fr-i,textarea.fr-i{width:100%;font:400 16px 'Noto Sans',Arial,sans-serif;color:#071B45;border:1.5px solid #CBC8C4;border-radius:6px;padding:12px;background:#fff;-webkit-appearance:none;appearance:none}
+select.fr-i{background-image:linear-gradient(45deg,transparent 50%,#0033A0 50%),linear-gradient(135deg,#0033A0 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+textarea.fr-i{min-height:110px;resize:vertical;line-height:1.4}
+.fr-i:focus{outline:none;border-color:#0033A0;box-shadow:0 0 0 3px rgba(0,51,160,.15)}
+.fr-count{text-align:right;font-size:12px;color:#4A5578;margin-top:4px}
+.fr-chips{display:flex;flex-wrap:wrap;gap:8px}
+.fr-chips button{border:1.5px solid #CBC8C4;background:#fff;color:#071B45;font:600 14px 'Noto Sans',Arial,sans-serif;padding:9px 12px;border-radius:6px}
+.fr-chips button.on{background:#0033A0;border-color:#0033A0;color:#fff}
+.fr-consent{display:flex;gap:12px;align-items:flex-start;margin:22px 0 6px;font-size:14px;line-height:1.4}
+.fr-consent input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:#0033A0}
+.fr-err{color:#C8102E;font-size:13px;margin-top:6px;min-height:0}
+.fr-btn{display:block;width:100%;border:0;border-radius:6px;background:#0033A0;color:#fff;font:700 17px 'Noto Sans',Arial,sans-serif;padding:16px;margin-top:22px}
+.fr-btn:active{background:#002678}
+.fr-btn.sec{background:#fff;color:#0033A0;border:2px solid #0033A0}
+.fr-foot{font-size:12px;color:#A8A39D;margin-top:26px}
+/* overlay */
+.fr-ov{position:fixed;inset:0;background:rgba(7,27,69,.92);display:none;flex-direction:column;justify-content:center;padding:0 32px;color:#fff;z-index:9}
+.fr-ov.on{display:flex}
+.fr-ov h2{font-size:24px;margin:0 0 18px}
+.fr-step{display:flex;align-items:center;gap:12px;font-size:16px;margin:8px 0;opacity:.45}
+.fr-step.on{opacity:1}
+.fr-step i{width:22px;height:22px;border-radius:50%;border:2px solid #6685C6;display:inline-block;position:relative;flex:0 0 22px}
+.fr-step.on i{border-color:#fff;border-top-color:transparent;animation:frspin .8s linear infinite}
+.fr-step.done i{background:#4FA34A;border-color:#4FA34A;animation:none}
+.fr-step.done i:after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+@keyframes frspin{to{transform:rotate(360deg)}}
+/* success */
+.fr-done{display:none}
+.fr-card{background:#071B45;color:#fff;border-radius:6px;overflow:hidden;margin:18px 0 8px}
+.fr-card .p{height:220px;background:#1B2D57 center 30%/cover no-repeat;position:relative;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
+.fr-card .b{padding:6px 20px 22px}
+.fr-card .c{display:inline-block;background:#0033A0;font-size:13px;font-weight:600;padding:5px 10px;border-radius:5px;margin-bottom:10px}
+.fr-card .n{font-size:26px;font-weight:800;line-height:1.1}
+.fr-card .l{font-size:14px;color:#C9D3EA;margin-top:4px}
+.fr-card .q{font-size:16px;font-weight:300;line-height:1.45;margin-top:12px}
+.fr-card .s{font-size:13px;color:#8CA3D6;margin-top:12px;font-weight:600}
+.fr-mock{background:#FFF4D6;color:#7A5A00;font-size:13px;padding:8px 12px;border-radius:6px;margin-bottom:12px;display:none}
+</style>
+</head>
+<body>
+<div class="fr-top">
+  <img class="fr-logo" src="https://widenose.github.io/korbyt-demo/Fresenius-Dark-Logo.png" alt="Fresenius Medical Care">
+  <svg class="fr-angle" viewBox="0 0 110 96" aria-hidden="true">
+    <defs><linearGradient id="frg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7F99CF"/><stop offset=".85" stop-color="#0033A0"/></linearGradient></defs>
+    <polygon points="26,40 44,40 22,124 4,124" fill="url(#frg)" transform="skewX(0)"/>
+    <polygon points="66,0 86,0 51,96 31,96" fill="#0033A0"/>
+    <polygon points="51,40 56,40 40,96 35,96" fill="rgba(255,255,255,.4)"/>
+  </svg>
+  <div class="fr-lang"><button data-l="en">EN</button><button data-l="de">DE</button><button data-l="pt">PT</button></div>
+</div>
+
+<div class="fr-wrap">
+  <div class="fr-mock" id="frMock">Demo mode: nothing is sent to Korbyt.</div>
+  <div id="frForm">
+    <div class="fr-eyebrow" data-t="eyebrow"></div>
+    <h1 data-t="title"></h1>
+    <p class="fr-intro" data-t="intro"></p>
+
+    <div class="fr-photo" id="frPhoto">
+      <div class="fr-ph"><svg width="40" height="34" viewBox="0 0 40 34"><rect x="1.5" y="7.5" width="37" height="25" rx="3" fill="none" stroke="#0033A0" stroke-width="3"/><path d="M13 7.5l3-5h8l3 5" fill="none" stroke="#0033A0" stroke-width="3"/><circle cx="20" cy="20" r="7" fill="none" stroke="#0033A0" stroke-width="3"/></svg><b data-t="photo"></b><span data-t="photoHint"></span></div>
+      <img id="frPrev" alt="">
+      <div class="fr-change" data-t="change"></div>
+      <input type="file" id="frFile" accept="image/*">
+    </div>
+    <div class="fr-err" id="eFile"></div>
+
+    <label class="fr-l" for="frName" data-t="name"></label>
+    <input class="fr-i" id="frName" maxlength="40" autocomplete="off">
+    <div class="fr-err" id="eName"></div>
+
+    <label class="fr-l" for="frLoc" data-t="loc"></label>
+    <select class="fr-i" id="frLoc"></select>
+    <div class="fr-err" id="eLoc"></div>
+
+    <label class="fr-l" data-t="cat"></label>
+    <div class="fr-chips" id="frCats"></div>
+
+    <label class="fr-l" for="frWhy" data-t="why"></label>
+    <textarea class="fr-i" id="frWhy" maxlength="160"></textarea>
+    <div class="fr-count"><span id="frWhyN">0</span>/160</div>
+    <div class="fr-err" id="eWhy"></div>
+
+    <label class="fr-l" for="frBy"><span data-t="by"></span> <small data-t="optional"></small></label>
+    <input class="fr-i" id="frBy" maxlength="40" autocomplete="name">
+
+    <label class="fr-consent"><input type="checkbox" id="frOk"><span data-t="consent"></span></label>
+    <div class="fr-err" id="eOk"></div>
+
+    <button class="fr-btn" id="frSend" data-t="send"></button>
+    <div class="fr-err" id="eSend"></div>
+    <div class="fr-foot" data-t="foot"></div>
+  </div>
+
+  <div class="fr-done" id="frDone">
+    <div class="fr-eyebrow" data-t="doneEyebrow"></div>
+    <h1 data-t="doneTitle"></h1>
+    <p class="fr-intro" data-t="doneIntro"></p>
+    <div class="fr-card"><div class="p" id="cP"></div><div class="b"><div class="c" id="cC"></div><div class="n" id="cN"></div><div class="l" id="cL"></div><div class="q" id="cQ"></div><div class="s" id="cS"></div></div></div>
+    <button class="fr-btn sec" id="frAgain" data-t="again"></button>
+  </div>
+</div>
+
+<div class="fr-ov" id="frOv">
+  <h2 data-t="sending"></h2>
+  <div class="fr-step" id="s1"><i></i><span data-t="s1"></span></div>
+  <div class="fr-step" id="s2"><i></i><span data-t="s2"></span></div>
+  <div class="fr-step" id="s3"><i></i><span data-t="s3"></span></div>
+</div>
+
+<script>
+/* ================= CONFIG (demo only: credentials are visible to anyone who opens this page) ================= */
+var CONFIG = {
+  API_BASE: 'https://levi.korbyt.com',
+  TENANT: 25750,
+  CLIENT_ID: 'S4KmFUExty80YzhDIfury66nVDaDSWlvj1JcDSvx6p4',
+  CLIENT_SECRET: 'Vinh83ib9FZ2AWtGe5kscAln57HffNeHlEPLh0zm3M',
+  TABLE: 'di_fmc_recognition_r',                            // the push adapter's table name, exactly as Korbyt shows it
+  MEDIA_FOLDER: '/Root/Sample Content/Fresenius Medical Care/',
+  MEDIA_TAGS: ['fmc_recognition', 'user_upload'],
+  AUTO_APPROVE: true,                                      // demo: show on screen right away. false = approved:"no" until someone flips it
+  MAX_PHOTO_PX: 1280
+};
+var MOCK = /[?&]mock=1/.test(location.search);
+
+var LOCS = ['Dialysis Center Waltham, MA', 'Dialysis Center São Paulo', 'Werk Schweinfurt', 'Werk St. Wendel', 'Office Rio de Janeiro', 'Headquarters Bad Homburg', 'Other location'];
+var CATS = {
+  en: [['Care', 'Care'], ['Safety', 'Safety'], ['Teamwork', 'Teamwork'], ['Quality', 'Quality'], ['Extra mile', 'Going the extra mile']],
+  de: [['Care', 'Fürsorge'], ['Safety', 'Sicherheit'], ['Teamwork', 'Teamarbeit'], ['Quality', 'Qualität'], ['Extra mile', 'Mehr als nötig']],
+  pt: [['Care', 'Cuidado'], ['Safety', 'Segurança'], ['Teamwork', 'Trabalho em equipe'], ['Quality', 'Qualidade'], ['Extra mile', 'Fez a diferença']]
+};
+var T = {
+  en: {eyebrow: 'Care Champions', title: 'Recognize a colleague', intro: 'Say thank you to someone who made a difference. Your recognition can appear on screens at their site.',
+    photo: 'Add a photo', photoHint: 'Take a picture or choose one from your phone.', change: 'Change photo', name: "Colleague's name", loc: 'Location', locPick: 'Choose a location',
+    cat: 'Recognize them for', why: 'Why are you recognizing them?', by: 'Your name', optional: '(optional)',
+    consent: 'My colleague agreed to be recognized, and no patients are visible in the photo.', send: 'Send recognition',
+    foot: 'Fresenius Medical Care · Recognition demo powered by Korbyt', sending: 'Sending your recognition', s1: 'Connecting', s2: 'Uploading the photo', s3: 'Saving the recognition',
+    doneEyebrow: 'Thank you', doneTitle: 'Your recognition is on its way', doneIntro: 'Watch the screen: it appears in the rotation in a few seconds.', again: 'Recognize someone else',
+    anon: 'A colleague', by2: 'Recognized by', eFile: 'Please add a photo.', eName: 'Please enter a name.', eLoc: 'Please choose a location.', eWhy: 'Please tell us why.', eOk: 'Please confirm before sending.', eSend: 'Something went wrong. Please try again.'},
+  de: {eyebrow: 'Care Champions', title: 'Kollegin oder Kollegen würdigen', intro: 'Sagen Sie Danke an jemanden, der etwas bewegt hat. Ihre Würdigung kann auf den Bildschirmen am Standort erscheinen.',
+    photo: 'Foto hinzufügen', photoHint: 'Foto aufnehmen oder vom Handy auswählen.', change: 'Foto ändern', name: 'Name der Person', loc: 'Standort', locPick: 'Standort wählen',
+    cat: 'Würdigung für', why: 'Warum möchten Sie die Person würdigen?', by: 'Ihr Name', optional: '(optional)',
+    consent: 'Die Person ist einverstanden, und auf dem Foto sind keine Patientinnen oder Patienten zu sehen.', send: 'Würdigung senden',
+    foot: 'Fresenius Medical Care · Demo mit Korbyt', sending: 'Ihre Würdigung wird gesendet', s1: 'Verbindung', s2: 'Foto wird hochgeladen', s3: 'Würdigung wird gespeichert',
+    doneEyebrow: 'Danke', doneTitle: 'Ihre Würdigung ist unterwegs', doneIntro: 'Schauen Sie auf den Bildschirm: In wenigen Sekunden erscheint sie in der Rotation.', again: 'Weitere Person würdigen',
+    anon: 'Ein Kollege', by2: 'Gewürdigt von', eFile: 'Bitte ein Foto hinzufügen.', eName: 'Bitte einen Namen eingeben.', eLoc: 'Bitte einen Standort wählen.', eWhy: 'Bitte einen Grund angeben.', eOk: 'Bitte vor dem Senden bestätigen.', eSend: 'Etwas ist schiefgelaufen. Bitte erneut versuchen.'},
+  pt: {eyebrow: 'Care Champions', title: 'Reconheça um colega', intro: 'Agradeça a alguém que fez a diferença. Seu reconhecimento pode aparecer nas telas da unidade.',
+    photo: 'Adicionar foto', photoHint: 'Tire uma foto ou escolha uma do celular.', change: 'Trocar foto', name: 'Nome do colega', loc: 'Local', locPick: 'Escolha o local',
+    cat: 'Reconhecer por', why: 'Por que você quer reconhecê-lo?', by: 'Seu nome', optional: '(opcional)',
+    consent: 'Meu colega concordou em ser reconhecido e nenhum paciente aparece na foto.', send: 'Enviar reconhecimento',
+    foot: 'Fresenius Medical Care · Demonstração com Korbyt', sending: 'Enviando seu reconhecimento', s1: 'Conectando', s2: 'Enviando a foto', s3: 'Salvando o reconhecimento',
+    doneEyebrow: 'Obrigado', doneTitle: 'Seu reconhecimento está a caminho', doneIntro: 'Olhe para a tela: ele aparece na rotação em alguns segundos.', again: 'Reconhecer outra pessoa',
+    anon: 'Um colega', by2: 'Reconhecido por', eFile: 'Adicione uma foto.', eName: 'Digite um nome.', eLoc: 'Escolha um local.', eWhy: 'Conte por quê.', eOk: 'Confirme antes de enviar.', eSend: 'Algo deu errado. Tente novamente.'}
+};
+
+var lang = (navigator.language || 'en').slice(0, 2).toLowerCase(); if (!T[lang]) lang = 'en';
+var m = location.search.match(/[?&]lang=(en|de|pt)/); if (m) lang = m[1];
+var cat = 'Care', photoBlob = null, photoUrl = null, token = null;
+function $(i) { return document.getElementById(i); }
+
+function render() {
+  document.documentElement.lang = lang;
+  var t = T[lang];
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t[el.getAttribute('data-t')] || ''; });
+  document.querySelectorAll('.fr-lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === lang); });
+  var sel = $('frLoc'), cur = sel.value;
+  sel.innerHTML = '<option value="">' + t.locPick + '</option>' + LOCS.map(function (l) { return '<option>' + l + '</option>'; }).join('');
+  sel.value = cur;
+  $('frCats').innerHTML = CATS[lang].map(function (c) { return '<button type="button" data-c="' + c[0] + '" class="' + (c[0] === cat ? 'on' : '') + '">' + c[1] + '</button>'; }).join('');
+}
+document.querySelectorAll('.fr-lang button').forEach(function (b) { b.onclick = function () { lang = b.getAttribute('data-l'); render(); }; });
+$('frCats').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; cat = b.getAttribute('data-c'); render(); };
+$('frWhy').oninput = function () { $('frWhyN').textContent = this.value.length; };
+
+// Photo: decode (handles iPhone HEIC + EXIF rotation), shrink, re-encode as JPEG.
+$('frFile').onchange = function () {
+  var f = this.files && this.files[0]; if (!f) return;
+  var img = new Image(), u = URL.createObjectURL(f);
+  img.onload = function () {
+    var s = Math.min(1, CONFIG.MAX_PHOTO_PX / Math.max(img.naturalWidth, img.naturalHeight));
+    var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+    c.toBlob(function (b) {
+      photoBlob = b; if (photoUrl) URL.revokeObjectURL(photoUrl); photoUrl = URL.createObjectURL(b);
+      $('frPrev').src = photoUrl; $('frPhoto').classList.add('has'); $('eFile').textContent = '';
+    }, 'image/jpeg', 0.86);
+  };
+  img.onerror = function () { $('eFile').textContent = T[lang].eFile; };
+  img.src = u;
+};
+
+function step(n, state) { var e = $('s' + n); e.className = 'fr-step ' + state; }
+async function login() {
+  var r = await fetch(CONFIG.API_BASE + '/api/v1/auth/login', {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({client_id: CONFIG.CLIENT_ID, client_secret: CONFIG.CLIENT_SECRET})});
+  if (!r.ok) throw new Error('Login failed (' + r.status + ')');
+  return (await r.json()).access_token;
+}
+async function uploadPhoto(id) {
+  var fd = new FormData(), name = CONFIG.MEDIA_FOLDER + 'recognition_' + id + '.jpg';
+  fd.append('file', new File([photoBlob], 'recognition_' + id + '.jpg', {type: 'image/jpeg'}));
+  fd.append('name', name);
+  fd.append('tags', JSON.stringify(CONFIG.MEDIA_TAGS));
+  var r = await fetch(CONFIG.API_BASE + '/api/v1/media', {method: 'POST', headers: {Authorization: 'Bearer ' + token}, body: fd});
+  if (!r.ok) throw new Error('Photo upload failed (' + r.status + ')');
+  var up = await r.json();
+  var d = await (await fetch(CONFIG.API_BASE + '/api/v1/media?id=' + up.id, {headers: {Authorization: 'Bearer ' + token}})).json();
+  var it = Array.isArray(d) ? d[0] : d, file = it && (it.on_disk || it.name);
+  if (!file) throw new Error('Could not read the photo URL');
+  return CONFIG.API_BASE + '/ml/' + CONFIG.TENANT + '/' + String(file).split('/').pop();
+}
+async function push(rec) {
+  var r = await fetch(CONFIG.API_BASE + '/api/v1/dataingestion/pushdata', {method: 'POST', headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + token},
+    body: JSON.stringify({table: CONFIG.TABLE, records: [rec]})});
+  if (!r.ok) throw new Error('Save failed (' + r.status + '): ' + (await r.text()).slice(0, 200));
+}
+function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+$('frSend').onclick = async function () {
+  var t = T[lang], ok = true;
+  ['eFile', 'eName', 'eLoc', 'eWhy', 'eOk', 'eSend'].forEach(function (k) { $(k).textContent = ''; });
+  if (!photoBlob) { $('eFile').textContent = t.eFile; ok = false; }
+  if (!$('frName').value.trim()) { $('eName').textContent = t.eName; ok = false; }
+  if (!$('frLoc').value) { $('eLoc').textContent = t.eLoc; ok = false; }
+  if (!$('frWhy').value.trim()) { $('eWhy').textContent = t.eWhy; ok = false; }
+  if (!$('frOk').checked) { $('eOk').textContent = t.eOk; ok = false; }
+  if (!ok) { var first = document.querySelector('.fr-err:not(:empty)'); if (first) first.scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+
+  var now = new Date(), id = String(now.getTime()) + String(Math.floor(Math.random() * 900 + 100));
+  var rec = {id: id, name: $('frName').value.trim(), location: $('frLoc').value,
+    category: CATS.en.filter(function (c) { return c[0] === cat; })[0][1], reason: $('frWhy').value.trim(),
+    submitted_by: $('frBy').value.trim() || t.anon, image: '', submitted_at: now.toISOString(), submitted_ms: String(now.getTime()),
+    approved: CONFIG.AUTO_APPROVE ? 'yes' : 'no', language: lang};
+  $('frOv').classList.add('on'); step(1, 'on'); step(2, ''); step(3, '');
+  try {
+    if (MOCK) { await wait(600); step(1, 'done'); step(2, 'on'); await wait(900); rec.image = photoUrl; step(2, 'done'); step(3, 'on'); await wait(600); }
+    else {
+      if (!token) token = await login();
+      step(1, 'done'); step(2, 'on');
+      try { rec.image = await uploadPhoto(id); } catch (e1) { token = await login(); rec.image = await uploadPhoto(id); }
+      step(2, 'done'); step(3, 'on');
+      await push(rec);
+    }
+    step(3, 'done'); await wait(350);
+    showDone(rec);
+  } catch (e) {
+    console.error('[fmr]', e); $('eSend').textContent = t.eSend + ' (' + e.message + ')';
+  } finally { $('frOv').classList.remove('on'); }
+};
+
+function showDone(r) {
+  var t = T[lang];
+  $('cP').style.backgroundImage = 'url("' + photoUrl + '")';
+  $('cC').textContent = CATS[lang].filter(function (c) { return c[0] === cat; })[0][1];
+  $('cN').textContent = r.name; $('cL').textContent = r.location; $('cQ').textContent = '“' + r.reason + '”';
+  $('cS').textContent = t.by2 + ' ' + r.submitted_by;
+  $('frForm').style.display = 'none'; $('frDone').style.display = 'block'; window.scrollTo(0, 0);
+}
+$('frAgain').onclick = function () {
+  ['frName', 'frWhy', 'frBy'].forEach(function (k) { $(k).value = ''; }); $('frLoc').value = ''; $('frOk').checked = false; $('frWhyN').textContent = '0';
+  photoBlob = null; $('frPhoto').classList.remove('has'); $('frFile').value = '';
+  $('frDone').style.display = 'none'; $('frForm').style.display = 'block'; window.scrollTo(0, 0);
+};
+
+if (MOCK) $('frMock').style.display = 'block';
+render();
+if (!MOCK) login().then(function (tk) { token = tk; }).catch(function (e) { console.warn('[fmr] early login failed', e); });
+</script>
+</body>
+</html>
